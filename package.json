@@ -25,11 +25,6 @@
         "type": "git",
         "url": "https://github.com/BlackrockDigital/startbootstrap-one-page-wonder.git"
     },
-    "dependencies": {
-        "bootstrap": "^4.0.0-alpha.6",
-        "jquery": "^3.2.1",
-        "tether": "^1.4.0"
-    },
     "devDependencies": {
         "browser-sync": "^2.18.8",
         "gulp": "^3.9.1"

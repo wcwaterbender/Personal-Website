@@ -1,173 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sam Cornish, software developer. Embedded Linux, backend, Rust.">
+<title>Sam Cornish</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1d232c;
+    --text: #e6e9ef;
+    --muted: #97a1b0;
+    --accent: #5eead4;
+    --accent-ink: #052e2a;
+    --line: #262e39;
+    --radius: 14px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px);
+    background: rgba(14, 17, 22, 0.8);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .brand:hover { text-decoration: none; }
+  .nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; }
+  .nav a { color: var(--muted); font-size: 15px; }
+  .nav a:hover { color: var(--text); text-decoration: none; }
 
-    <title>Scornish.com</title>
+  /* Hero */
+  .hero { padding: 120px 0 96px; }
+  .eyebrow { color: var(--accent); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 16px; }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 84px);
+    line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 16px; font-weight: 800;
+  }
+  .hero .role { font-size: clamp(20px, 3vw, 28px); color: var(--muted); margin: 0 0 32px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 15px;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(30px, 4.5vw, 40px); letter-spacing: -0.025em; margin: 0 0 32px; font-weight: 750; }
 
-    <!-- Custom styles for this template -->
-    <link href="css/one-page-wonder.css" rel="stylesheet">
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: center; }
+  .avatar {
+    width: 100%; max-width: 280px; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 50%; border: 4px solid var(--surface-2);
+  }
+  .about p { margin: 0 0 16px; color: var(--text); }
+  .about p.lead { font-size: 20px; color: var(--text); }
 
-    <!-- Temporary navbar container fix -->
-    <style>
-    .navbar-toggler {
-        z-index: 1;
-    }
+  /* Projects */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card img { width: 100%; height: 220px; object-fit: cover; object-position: top; background: var(--surface-2); }
+  .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.01em; }
+  .card p { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .tag {
+    font-size: 13px; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+  }
+  .resume { text-align: center; margin-top: 48px; }
 
-    @media (max-width: 576px) {
-        nav > .container {
-            width: 100%;
-        }
-    }
-    </style>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-<script>
-$(document).ready(function(){
-  // Add smooth scrolling to all links
-  $("a").on('click', function(event) {
+  /* Contact */
+  .contact-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .contact-link {
+    display: flex; flex-direction: column; gap: 4px; padding: 22px 24px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text);
+  }
+  .contact-link:hover { border-color: var(--accent); text-decoration: none; }
+  .contact-link small { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-link span { font-weight: 600; }
 
-    // Make sure this.hash has a value before overriding default behavior
-    if (this.hash !== "") {
-      // Prevent default anchor click behavior
-      event.preventDefault();
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-      // Store hash
-      var hash = this.hash;
-
-      // Using jQuery's animate() method to add smooth page scroll
-      // The optional number (800) specifies the number of milliseconds it takes to scroll to the specified area
-      $('html, body').animate({
-        scrollTop: $(hash).offset().top
-      }, 800, function(){
-
-        // Add hash (#) to URL when done scrolling (default click behavior)
-        window.location.hash = hash;
-      });
-    } // End if
-  });
-});
-</script>
+  @media (max-width: 720px) {
+    .nav ul { gap: 16px; }
+    .nav a { font-size: 14px; }
+    .hero { padding: 88px 0 72px; }
+    .about { grid-template-columns: 1fr; gap: 32px; }
+    .avatar { max-width: 200px; }
+    section { padding: 64px 0; }
+  }
+</style>
 </head>
-
 <body>
 
-  <!-- Navigation -->
-  <nav class="navbar fixed-top navbar-toggleable-md navbar-inverse bg-inverse">
-      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarExample" aria-controls="navbarExample" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="container">
-          <a class="navbar-brand" href="#home">scornish.com</a>
-          <div class="collapse navbar-collapse" id="navbarExample">
-              <ul class="navbar-nav ml-auto">
-                  <li class="nav-item active">
-                      <a class="nav-link" href="#home">Home <span class="sr-only">(current)</span></a>
-                  </li>
-                  <li class="nav-item">
-                      <a class="nav-link" href="#about">About</a>
-                  </li>
-                  <li class="nav-item">
-                      <a class="nav-link" href="#portfolio">Portfolio</a>
-                  </li>
-                  <li class="nav-item">
-                      <a class="nav-link" href="#contact">Contact</a>
-                  </li>
-              </ul>
-          </div>
-      </div>
-  </nav>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">scornish.com</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <header class="masthead" id="home">
-      <div class="overlay">
-          <div class="container">
-              <h1 class="display-1 text-white">Sam Cornish</h1>
-              <h2 class="display-4 text-white">Software Developer</h2>
-          </div>
-      </div>
-  </header>
-
-    <section id="about">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 push-md-6">
-                    <div class="p-5">
-                        <img class="img-fluid rounded-circle" src="https://i.imgur.com/3FWkBy9.jpg" alt="">
-                    </div>
-                </div>
-                <div class="col-md-6 pull-md-6">
-                    <div class="p-5">
-                        <h2 class="display-4">Introduction</h2>
-                        <p>I'm 27 years old and currently work as an Embedded Linux developer in the medical device industry. My background is mostly backend with my preferred languages being C/C++, Python, and Rust for solving problems. I primarily specialize in building and maintaing custom Linux distributions used in embedded systems (BuildRoot/Yocot). Outside of work you can find me running, surfing, DJ'ing, and gaming :).
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="portfolio">
-    <div class="container" id="Portfolio">
-        <h2 class="display-4" style="text-align: center">Portfolio</h2>
-        <div class="row align-items-center">
-        <div class="col-md-6">
-            <div class="p-5 text-center img-container">
-            <img class="img-fluid" src="https://i.imgur.com/JJzIcez.png" alt="">
-            <div class="parleoverlay text-center">
-                <div id="parle_desc" class="text">Parl&eacute is an instant messaging android application. The main focus of this app is to break language barriers and allow seamless conversations between people that speak different languages. Using Google Cloud Translate API, parl&eacute is able to automatically translate incoming messages to the user's desired native language.</div>
-            </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="p-5 text-center img-container">
-            <img class="img-fluid" src="https://i.imgur.com/QOAlbkx.png" alt="">
-            <div class="newsletteroverlay text-center">
-                <div id="newsletter_desc" class="text">My first real foray into building a production-grade backend microservice in Rust. This was modeled after Luca Palmeri's excellent book "Zero to Production in Rust". The service manages email subscriptions for a blog newsletter. Some notable technologies used are REST api, CI/CD via github actions, telemetry, PostGreSQL, and Docker for cloud Native applications</div>
-            </div>
-            </div>
-        </div>
-        <div class="col-md-12 mt-4">
-            <div class="text-center p-5">
-              <a href="docs/sam_cornish_resume.pdf" class="btn btn-lg" role="button">Resume</a>
-            </div>
-          </div>
-        </div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Hello, I'm</p>
+    <h1>Sam Cornish</h1>
+    <p class="role">Software Developer</p>
+    <div class="btns">
+      <a class="btn primary" href="docs/sam_cornish_resume.pdf">Resume</a>
+      <a class="btn" href="#work">See my work</a>
     </div>
-    </section>
+  </div>
+</header>
 
-    <section id="contact">
-        <div class="container">
-                    <div class="p-4" >
-                        <h2 class="display-4" style="text-align: center">Contact</h2>
-                        <div id=links>
-                          <a href="mailto:sam@scornish.com"><img id=mail src="https://i.imgur.com/TGPw2HV.png" class="img-responsive"/></a>
-                          <a href="https://github.com/wcwaterbender"><img id=github src="https://i.imgur.com/eimPijW.png"class="img-responsive"/></a>
-                          <a href="https://www.linkedin.com/in/scornish96/"><img id=linkedin src="https://i.imgur.com/UlIBy6o.png"class="img-responsive"/></a>
-                        </div>
-                    </div>
+<section id="about">
+  <div class="wrap about">
+    <img class="avatar" src="https://i.imgur.com/3FWkBy9.jpg" alt="Photo of Sam Cornish">
+    <div>
+      <h2>About</h2>
+      <p class="lead">I'm 30 and work as an Embedded Linux developer in the medical device industry.</p>
+      <p>My background is mostly backend. I reach for C/C++, Python, and Rust to solve problems. I specialize in building and maintaining custom Linux distributions for embedded systems, using Buildroot and Yocto.</p>
+      <p>Outside of work you'll find me running, surfing, DJ'ing, and gaming.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="https://i.imgur.com/JJzIcez.png" alt="Parlé app screenshot">
+        <div class="card-body">
+          <h3>Parlé</h3>
+          <p>An instant messaging Android app that breaks language barriers. Incoming messages are automatically translated into each user's preferred language using the Google Cloud Translate API.</p>
+          <div class="tags">
+            <span class="tag">Android</span>
+            <span class="tag">Google Cloud Translate</span>
+          </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-5 bg-inverse">
-        <div class="container">
-            <p class="m-0 text-center text-white">Copyright &copy; Sam Cornish 2024</p>
+      </article>
+      <article class="card">
+        <img src="https://i.imgur.com/QOAlbkx.png" alt="Newsletter service screenshot">
+        <div class="card-body">
+          <h3>Newsletter service</h3>
+          <p>A production-grade Rust backend that manages blog newsletter subscriptions. Built by following <em>Zero to Production in Rust</em>, with a REST API, telemetry, and CI/CD.</p>
+          <div class="tags">
+            <span class="tag">Rust</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
         </div>
-        <!-- /.container -->
-    </footer>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- Bootstrap core JavaScript -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/tether/tether.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:sam@scornish.com"><small>Email</small><span>sam@scornish.com</span></a>
+      <a class="contact-link" href="https://github.com/wcwaterbender"><small>GitHub</small><span>wcwaterbender</span></a>
+      <a class="contact-link" href="https://www.linkedin.com/in/scornish96/"><small>LinkedIn</small><span>scornish96</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Sam Cornish</span>
+  </div>
+</footer>
 
 </body>
-
 </html>

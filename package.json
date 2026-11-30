@@ -1,34 +1,26 @@
 {
-    "title": "One Page Wonder",
-    "name": "startbootstrap-one-page-wonder",
-    "version": "4.0.0-alpha",
-    "description": "A one page HTML template built with Bootstrap",
+    "title": "Sam Cornish",
+    "name": "scornish-website",
+    "version": "1.0.0",
+    "description": "Personal website for Sam Cornish, hosted on GitHub Pages at scornish.com",
     "keywords": [
-        "css",
-        "sass",
         "html",
-        "responsive",
-        "theme",
-        "template"
+        "css",
+        "personal-website",
+        "responsive"
     ],
-    "homepage": "http://startbootstrap.com/template-overviews/one-page-wonder",
+    "homepage": "https://scornish.com",
     "bugs": {
-        "url": "https://github.com/BlackrockDigital/startbootstrap-one-page-wonder/issues",
-        "email": "feedback@startbootstrap.com"
+        "url": "https://github.com/wcwaterbender/Personal-Website/issues"
     },
     "license": "MIT",
-    "author": "Start Bootstrap",
+    "author": "Sam Cornish",
     "contributors": [
         "David Miller (http://davidmiller.io/)"
     ],
     "repository": {
         "type": "git",
-        "url": "https://github.com/BlackrockDigital/startbootstrap-one-page-wonder.git"
-    },
-    "dependencies": {
-        "bootstrap": "^4.0.0-alpha.6",
-        "jquery": "^3.2.1",
-        "tether": "^1.4.0"
+        "url": "https://github.com/wcwaterbender/Personal-Website.git"
     },
     "devDependencies": {
         "browser-sync": "^2.18.8",
